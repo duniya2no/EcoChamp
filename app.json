@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "ecochamp",
+    "name": "EcoChamp",
     "slug": "ecochamp",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -43,6 +43,11 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "your-project-id"
+      }
     }
   }
 }

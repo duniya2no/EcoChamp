@@ -1,50 +1,252 @@
-# Welcome to your Expo app 👋
+# 🌱 EcoChamp - Gamified Carbon Footprint Tracker
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+**Your Carbon, Your Score, Our Planet**
 
-## Get started
+EcoChamp is a React Native mobile app that turns carbon footprint reduction into an engaging, competitive game. Track your environmental impact through daily activities and compete with friends while saving the planet.
 
-1. Install dependencies
+## ✨ Features
 
+### 🎯 MVP Features (v1.0)
+
+1. **Automated Carbon Tracking**
+   - Commute detection (car, public transport, bike, walk)
+   - Meal carbon calculator (vegan, vegetarian, meat)
+   - Manual entry for flights and energy usage
+   - Real-time carbon footprint calculations
+
+2. **Gamification Core**
+   - Daily streaks for consistent tracking
+   - Badge system with achievements
+   - EcoPoints reward system
+   - Level progression (Eco Novice → Planet Protector)
+   - Carbon score (0-100 rating)
+
+3. **Social Features**
+   - Community challenges
+   - Neighborhood leaderboards
+   - Friend challenges
+   - Achievement sharing
+
+4. **Visualizations**
+   - Carbon shadow visualization
+   - Tree equivalent calculator
+   - Impact statistics (trees saved, miles driven, etc.)
+   - AR visualization (coming soon)
+
+5. **Personalized Dashboard**
+   - Daily carbon score
+   - Progress tracking over time
+   - Personalized reduction tips
+   - Impact stats and metrics
+
+## 🛠️ Tech Stack
+
+- **Frontend**: React Native (Expo) with TypeScript
+- **State Management**: Zustand
+- **Backend**: Supabase (PostgreSQL + Auth + Realtime)
+- **Navigation**: Expo Router with Tab Navigation
+- **Maps & Location**: React Native Maps, Expo Location
+- **Styling**: React Native StyleSheet with custom theme system
+- **Icons**: Expo Vector Icons (Ionicons)
+- **Storage**: Expo SecureStore (for auth tokens)
+
+## 📦 Installation
+
+1. **Clone the repository**
+   ```bash
+   cd ecochamp
+   ```
+
+2. **Install dependencies**
    ```bash
    npm install
    ```
 
-2. Start the app
-
+3. **Start the development server**
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+4. **Run on your device**
+   - Press `i` for iOS simulator
+   - Press `a` for Android emulator
+   - Scan QR code with Expo Go app on your phone
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## 📱 Project Structure
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+ecochamp/
+├── app/
+│   ├── (tabs)/
+│   │   ├── index.tsx          # Dashboard screen
+│   │   ├── track.tsx          # Activity tracking screen
+│   │   ├── challenges.tsx     # Challenges & leaderboards
+│   │   ├── ar.tsx             # AR visualization screen
+│   │   └── profile.tsx        # User profile & settings
+│   └── _layout.tsx            # Root layout
+├── components/
+│   ├── common/                # Reusable UI components
+│   │   ├── Button.tsx
+│   │   ├── Card.tsx
+│   │   ├── Badge.tsx
+│   │   └── ProgressBar.tsx
+│   ├── gamification/          # Gamification components
+│   │   ├── LevelDisplay.tsx
+│   │   └── StreakDisplay.tsx
+│   └── tracking/              # Activity tracking components
+│       ├── ActivityCard.tsx
+│       └── QuickAddButton.tsx
+├── constants/
+│   ├── Theme.ts               # Colors, spacing, typography
+│   └── Constants.ts           # App constants, badges, levels
+├── services/
+│   └── locationService.ts     # Location tracking & commute detection
+├── store/
+│   └── useStore.ts            # Zustand state management
+└── utils/
+    ├── carbonCalculator.ts    # Carbon emission calculations
+    └── formatters.ts          # Data formatting utilities
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## 🎮 Gamification System
 
-## Learn more
+### Levels
+- **Level 1-2**: Eco Novice (Basic tracking)
+- **Level 3**: Green Starter (Challenges, badges)
+- **Level 4**: Eco Warrior (Leaderboards, friends)
+- **Level 5**: Green Guardian (AR visualizations)
+- **Level 6**: Climate Champion (Create challenges)
+- **Level 7+**: Planet Protector (All features, mentor status)
 
-To learn more about developing your project with Expo, look at the following resources:
+### Badges
+- 🌿 Green Commuter (7 days biking/walking)
+- ⚡ Energy Saver (10% energy reduction)
+- 🏪 Local Hero (30 days local shopping)
+- 🔥 Streak Master (30 day streak)
+- 🏆 Carbon Champion (100kg CO2 saved/month)
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### Points System
+- 10 points per kg CO2 saved
+- Bonus points for badges (50 points)
+- Level-up unlocks new features
 
-## Join the community
+## 🔢 Carbon Calculation
 
-Join our community of developers creating universal apps.
+The app uses industry-standard carbon emission factors:
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- **Car**: 0.21 kg CO2/km
+- **Public Transport**: 0.04 kg CO2/km
+- **Bike/Walk**: 0 kg CO2
+- **Vegan Meal**: 0.5 kg CO2
+- **Vegetarian Meal**: 1.2 kg CO2
+- **Meat Meal**: 3.5 kg CO2
+- **Short Flight**: 150 kg CO2
+- **Medium Flight**: 350 kg CO2
+- **Long Flight**: 700 kg CO2
+- **Electricity**: 0.5 kg CO2/kWh
+- **Gas**: 2.0 kg CO2/therm
+
+## 🎨 Brand Colors
+
+- **Primary (Forest Green)**: #2E8B57
+- **Secondary (Solar Yellow)**: #FFD700
+- **Accent (Ocean Blue)**: #1E90FF
+- **Success**: #10B981
+- **Warning**: #F59E0B
+- **Error**: #EF4444
+
+## 📊 Key Features Implementation
+
+### State Management
+The app uses Zustand for lightweight, performant state management:
+- User data (level, points, streaks, badges)
+- Activity tracking (carbon calculations, timestamps)
+- Challenges and leaderboards
+- Daily/weekly/monthly carbon stats
+
+### Carbon Calculator
+Comprehensive carbon calculation service that:
+- Calculates emissions based on activity type and amount
+- Provides equivalent metrics (trees, miles, cars)
+- Generates carbon scores (0-100)
+- Converts CO2 savings to EcoPoints
+
+### Location Services
+Location tracking service for:
+- Commute detection (GPS-based)
+- Distance calculation
+- Transportation mode detection (simplified)
+- Background location tracking (ready for implementation)
+
+## 🚀 Roadmap
+
+### Phase 2 (Months 4-6)
+- [ ] Receipt scanning for grocery carbon calculation
+- [ ] Enhanced AR visualization with Three.js
+- [ ] Integration with smart home devices
+- [ ] Push notifications for daily goals
+
+### Phase 3 (Months 7-12)
+- [ ] Corporate dashboard for employee challenges
+- [ ] Carbon offset marketplace
+- [ ] Municipal data integration
+- [ ] Advanced analytics and insights
+- [ ] Social media sharing templates
+
+## 🧪 Development
+
+### Running Tests
+```bash
+npm test
+```
+
+### Building for Production
+```bash
+# iOS
+eas build --platform ios
+
+# Android
+eas build --platform android
+```
+
+### Code Style
+The project uses ESLint with Expo's recommended configuration. Run:
+```bash
+npm run lint
+```
+
+## 📝 Environment Setup
+
+### Backend Setup (Optional but Recommended)
+
+The app works offline by default, but you can enable Supabase backend for data persistence and sync:
+
+1. **Create a Supabase project** at [supabase.com](https://supabase.com)
+2. **Get your API keys** from Supabase dashboard
+3. **Create `.env` file** in the `ecochamp` folder:
+   ```
+   EXPO_PUBLIC_SUPABASE_URL=your-project-url
+   EXPO_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+   ```
+4. **Run the database schema** from `DATABASE_SCHEMA.sql` in Supabase SQL Editor
+5. See `BACKEND_SETUP.md` for detailed instructions
+
+**Note:** The app works perfectly without backend (stores data locally). Backend enables cloud sync and multi-device access.
+
+## 🤝 Contributing
+
+This is a client project. For contributions, please contact the project maintainer.
+
+## 📄 License
+
+Private project - All rights reserved
+
+## 🙏 Acknowledgments
+
+- Carbon emission factors from EPA and other environmental agencies
+- Design inspiration from sustainable living apps
+- React Native and Expo communities
+
+---
+
+**Built with ❤️ for a greener planet** 🌍
